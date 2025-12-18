@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Randomjp 💘</title>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        text-align: center;
+        width: 90%;
+        max-width: 350px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 30px;
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        margin: 10px 0;
+        cursor: pointer;
+    }
+
+    #yesBtn {
+        background: #ff5e78;
+        color: white;
+    }
+
+    #noBtn {
+        background: #555;
+        color: white;
+    }
+
+    button:disabled {
+        opacity: 0.5;
+    }
+</style>
+</head>
+
+<body>
+<div class="card">
+    <h1 id="question">Do you love me? ❤️</h1>
+    <button id="yesBtn" disabled>YES</button>
+    <button id="noBtn">NO</button>
+</div>
+
+<script>
+    let step = 0;
+
+    const question = document.getElementById("question");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    yesBtn.onclick = () => {
+        if (step === 1) {
+            step++;
+            updateUI();
+        }
+    };
+
+    noBtn.onclick = () => {
+        if (step === 0 || step === 2) {
+            step++;
+            updateUI();
+        }
+    };
+
+    function updateUI() {
+        switch (step) {
+            case 0:
+                question.innerHTML = "Do you love me? ❤️";
+                yesBtn.disabled = true;
+                noBtn.disabled = false;
+                break;
+
+            case 1:
+                question.innerHTML = "Are you sure? 😳";
+                yesBtn.disabled = false;
+                noBtn.disabled = true;
+                break;
+
+            case 2:
+                question.innerHTML = "Can I beg? 🥺👉👈";
+                yesBtn.disabled = true;
+                noBtn.disabled = false;
+                break;
+
+            case 3:
+                question.innerHTML = "I'll love you anyways, pake ko sa opinyon mo 👉😝💘";
+                yesBtn.style.display = "none";
+                noBtn.style.display = "none";
+                break;
+        }
+    }
+</script>
+</body>
+</html>
